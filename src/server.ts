@@ -23,6 +23,6 @@ app.use('/api/v2' ,v2Router);
 app.use(genericErrorHandler);
 
 app.listen(serverConfig.PORT , () => {
-    console.log(`Server is running on the http://localhost:${serverConfig.PORT}`); 
+    logger.info(`Server is running on the http://localhost:${serverConfig.PORT}`); 
     logger.info(`Press control + c to stop the server`)
 })
