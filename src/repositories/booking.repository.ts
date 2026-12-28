@@ -16,6 +16,7 @@ export async function createBooking(bookingInput: Prisma.BookingCreateInput) {
 }
 
 
+
 export async function createIdempotencyKey(key: string, bookingId: number) {
     const idempotencyKey = await prismaClient.idempotencyKey.create({
         data: {
@@ -30,6 +31,8 @@ export async function createIdempotencyKey(key: string, bookingId: number) {
 
     return idempotencyKey;
 }
+
+
 
 export async function getIdempotencyKeyWithLock(tx: Prisma.TransactionClient, key: string,) {
     if(!isValidUUID(key)) {
@@ -47,6 +50,8 @@ export async function getIdempotencyKeyWithLock(tx: Prisma.TransactionClient, ke
     return idempotencyKey[0];
 }
 
+
+
 export async function getBookingById(bookingId: number) {
     const booking = await prismaClient.booking.findUnique({
         where: {
@@ -56,6 +61,8 @@ export async function getBookingById(bookingId: number) {
 
     return booking;
 }
+
+
 
 export async function confirmBooking(tx: Prisma.TransactionClient, bookingId: number) {
     const booking = await tx.booking.update({
@@ -69,6 +76,8 @@ export async function confirmBooking(tx: Prisma.TransactionClient, bookingId: nu
     return booking;
 } 
 
+
+
 export async function cancelBooking(bookingId: number) {
     const booking = await prismaClient.booking.update({
         where: {
@@ -80,6 +89,8 @@ export async function cancelBooking(bookingId: number) {
     });
     return booking;
 }
+
+
 
 export async function finalizeIdempotencyKey(tx: Prisma.TransactionClient, key: string) {
     const idempotencyKey = await tx.idempotencyKey.update({
